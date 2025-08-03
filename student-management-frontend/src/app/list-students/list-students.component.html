@@ -1,0 +1,16 @@
+<h2>Student List</h2>
+<button routerLink="/add">Add Student</button>
+<table border="1">
+  <tr>
+    <th>Name</th><th>Email</th><th>Course</th><th>Actions</th>
+  </tr>
+  <tr *ngFor="let student of students">
+    <td>{{student.name}}</td>
+    <td>{{student.email}}</td>
+    <td>{{student.course}}</td>
+    <td>
+      <button [routerLink]="['/edit', student.id || student._id]">Edit</button>
+      <button (click)="deleteStudent(student.id || student._id)">Delete</button>
+    </td>
+  </tr>
+</table>
